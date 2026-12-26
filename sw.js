@@ -1,8 +1,8 @@
 /* Atelier de skins : tout est mis en cache à la première visite, puis servi sans réseau.
    VERSION change à chaque livraison : c'est elle qui déclenche la mise à jour. */
-const VERSION = '8731e747ae';
+const VERSION = '36ab113fc6';
 const CACHE = 'atelier-skins-' + VERSION;
-const FILES = ["index.html", "fonts.css", "three.min.js", "pwa.js", "manifest.json", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
+const FILES = ["index.html", "fonts.css", "three.min.js", "pwa.js", "manifest.json", "icons/capybara-192.png", "icons/capybara-512.png", "icons/capybara-apple-180.png"];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))));
