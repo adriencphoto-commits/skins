@@ -119,7 +119,7 @@ header .btn{font-size:15px;padding:0 12px}
 .pcw{flex:none;display:grid;gap:4px;align-content:start}.pcw .card{height:100%}.del.mod{color:var(--ink);font-weight:500}
 .crow{display:flex;gap:8px;margin-bottom:6px;align-items:center}.csw{position:relative;width:48px;height:44px;flex:none;cursor:pointer;box-shadow:inset 0 0 0 2px #1b214640}.csw input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.csw:focus-within{outline:3px solid var(--coral);outline-offset:-3px}.rst{width:44px;height:44px;flex:none;display:grid;place-items:center;background:var(--soft)}
 #pmore{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}#pmore .btn:first-child{grid-column:1/-1}#pmore[hidden]{display:none}
-.ver{margin:20px 0 0;text-align:center;font-size:13px;color:var(--mute)}.ver button{display:block;margin:0 auto;min-height:44px;padding:0 12px;text-decoration:underline;color:var(--ink);font-weight:500}
+.ver{margin:20px 0 0;text-align:center;font-size:13px;color:var(--mute)}.ver button{display:block;margin:10px auto 0}
 .duo{display:grid;grid-template-columns:1fr 1.35fr;gap:7px;margin-bottom:14px}.duo .btn{padding:0 8px}
 #pcs .card{flex:none;width:86px}#pcs{align-items:stretch}#pcs canvas{height:70px}
 .four{grid-template-columns:repeat(4,1fr)!important}
@@ -208,7 +208,7 @@ dialog ol{margin:6px 0;padding-left:22px}
   <h2 id="fih"></h2><label class="btn cut up"><span id="fil"></span><input type="file" id="ffile"></label><p class="note" id="fin"></p>
   <div id="pwabox" hidden><h2 style="margin-top:18px">Installer l'application</h2><button class="btn y cut" id="pwabtn">Installer</button><p class="note" id="pwahow" hidden>Sur iPhone et iPad, ouvre cette page dans Safari, touche Partager, puis « Sur l'écran d'accueil ». Ailleurs, cherche « Installer » dans le menu du navigateur.</p></div>
   <h2>Sauvegarde complète</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn cut" id="bsave">Tout exporter</button><label class="btn cut up">Restaurer<input type="file" id="bload" accept=".json,application/json"></label></div><p class="note" id="bmsg" role="status"></p><p class="note">Un seul fichier avec tes skins, tes cartes et tes pièces, pour les mettre à l'abri ou les retrouver sur un autre appareil.</p>
-  <p class="ver"><span class="vtxt"></span><button id="vchk" hidden>Chercher une mise à jour</button></p>
+  <p class="ver"><span class="vtxt"></span><button class="btn cut" id="vchk" hidden>Chercher une mise à jour</button></p>
 </dialog>
 <dialog id="dlg" aria-labelledby="dlgh"><div class="top"><h2 id="dlgh">Exporter le skin</h2><button class="cut" data-close aria-label="Fermer"><svg class="i" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
   <div class="prev"><canvas id="dfront"></canvas><canvas id="dback"></canvas><img id="dimg" alt="Fichier du skin à plat, 64 sur 64 pixels"></div>
@@ -876,7 +876,7 @@ for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=
 let mine=[],mapL=[],colS=null,colM=null,armed=null;
 const rd1=k=>{try{return JSON.parse(localStorage.getItem(k)||'[]').filter(x=>x&&x.id&&x.s)}catch(e){return[]}};mine=rd1('skins.mine');mapL=rd1('skins.maps');
 let colP=null;const keep=map=>{try{localStorage.setItem(map==='p'?'skins.pieces':map?'skins.maps':'skins.mine',JSON.stringify(map==='p'?pieL:map?mapL:mine));return true}catch(e){return false}};
-const VERSION='1.3',VDATE='26 décembre 2026',verLine=`Version ${VERSION}, ${VDATE}`;
+const VERSION='1.4',VDATE='26 décembre 2026',verLine=`Version ${VERSION}, ${VDATE}`;
 for(const v of document.querySelectorAll('.vtxt'))v.textContent=verLine;
 const openId={skin:null,map:null};
 function filesUi(){const map=app==='map',L=(map?mapL:mine).sort((a,b)=>b.at-a.at),E=$('flist'),up=L.some(m=>m.id===openId[app]);$('fgo').textContent=up?'Mettre à jour':'Garder';$('fcopy').hidden=!up;$('fh').textContent=map?'Mes cartes':'Mes skins';$('fnm').placeholder=map?'Nom de la carte':'Nom du skin';$('fmap').hidden=!map;$('fpcs').hidden=map||!pieL.length;if(!map){$('fpl').innerHTML=pieL.map(p=>`<div style="display:grid;gap:4px;align-content:start"><button class="card cut" data-pe="${esc(p.id)}"><canvas aria-hidden="true"></canvas>${esc(p.n)}</button><button class="del cut mod" data-pe="${esc(p.id)}" aria-label="Modifier ${esc(p.n)}">Modifier</button></div>`).join('');[...$('fpl').children].forEach((c,i)=>pieceThumb(c.querySelector('canvas'),cleanPc(pieL[i])))}$('fih').textContent=map?'Partir d\'une image':'Importer un skin';$('fil').textContent=map?'Insérer une image':'Choisir un PNG';$('ffile').accept=map?'image/*':'image/png';$('fin').textContent=map?'Elle se pose sur ta carte : tu la déplaces, l\'agrandis et la recadres avant de la fixer.':'Pour le modifier, ou pour en garder des pièces (bras, vêtement, coiffure) à réutiliser. 64 × 64 ou 64 × 32.';

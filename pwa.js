@@ -43,20 +43,25 @@
   if ('serviceWorker' in navigator) {
     const had = !!navigator.serviceWorker.controller;
     let done = false;
-    const ready = w => show('Une nouvelle version est prête.', 'Mettre à jour', () => { go.disabled = true; setTimeout(() => w.postMessage('maj'), 700) });
+    const chk = $('vchk');
+    let next = null;
+    const apply = () => { go.disabled = chk.disabled = true; chk.textContent = 'Mise à jour…'; setTimeout(() => next.postMessage('maj'), 700) };
+    // Le bandeau passe derrière les fenêtres ouvertes : le bouton de Fichiers propose donc aussi la mise à jour
+    const ready = w => { next = w; chk.hidden = false; chk.className = 'btn y cut'; chk.textContent = 'Mettre à jour maintenant'; show('Une nouvelle version est prête.', 'Mettre à jour', apply) };
     navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !done) { done = true; location.reload() } });
     navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => {
       if (r.waiting && had) ready(r.waiting);
-      const chk = $('vchk');
       chk.hidden = false;
+      const idle = () => { if (!next) chk.textContent = 'Chercher une mise à jour' };
       chk.onclick = async () => {
+        if (next) return apply();
         chk.textContent = 'Recherche…';
         try {
           await r.update();
-          chk.textContent = r.installing || r.waiting ? 'Nouvelle version trouvée' : 'Tu as la dernière version';
           if (r.waiting) ready(r.waiting);
-        } catch (e) { chk.textContent = 'Pas de connexion, réessaie plus tard' }
-        setTimeout(() => { chk.textContent = 'Chercher une mise à jour' }, 4000);
+          else if (r.installing) { chk.textContent = 'Téléchargement…'; setTimeout(idle, 30000) }
+          else { chk.textContent = 'Tu as la dernière version'; setTimeout(idle, 4000) }
+        } catch (e) { chk.textContent = 'Pas de connexion, réessaie plus tard'; setTimeout(idle, 4000) }
       };
       r.addEventListener('updatefound', () => { const w = r.installing; w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) ready(w) }) });
       document.addEventListener('visibilitychange', () => { if (!document.hidden) r.update().catch(() => {}) });
