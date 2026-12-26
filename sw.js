@@ -1,6 +1,6 @@
 /* Atelier de skins : tout est mis en cache à la première visite, puis servi sans réseau.
    VERSION change à chaque livraison : c'est elle qui déclenche la mise à jour. */
-const VERSION = '1.2-1ed99d24d3';
+const VERSION = '1.3-3ef4f8e260';
 const CACHE = 'atelier-skins-' + VERSION;
 const FILES = ["index.html", "fonts.css", "three.min.js", "pwa.js", "manifest.json", "icons/capybara-192.png", "icons/capybara-512.png", "icons/capybara-apple-180.png"];
 
