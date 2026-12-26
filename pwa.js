@@ -45,9 +45,11 @@
     let done = false;
     const chk = $('vchk');
     let next = null;
-    const apply = () => { go.disabled = chk.disabled = true; chk.textContent = 'Mise à jour…'; setTimeout(() => next.postMessage('maj'), 700) };
-    // Le bandeau passe derrière les fenêtres ouvertes : le bouton de Fichiers propose donc aussi la mise à jour
-    const ready = w => { next = w; chk.hidden = false; chk.className = 'btn y cut'; chk.textContent = 'Mettre à jour maintenant'; show('Une nouvelle version est prête.', 'Mettre à jour', apply) };
+    let used = false;
+    for (const t of ['pointerdown', 'keydown']) addEventListener(t, () => { used = true }, { capture: true, once: true });
+    const apply = () => { chk.disabled = true; chk.textContent = 'Mise à jour…'; setTimeout(() => next.postMessage('maj'), 700) };
+    // À l'ouverture, la nouvelle version s'installe seule. Si un dessin est commencé, rien ne bouge : elle attend le prochain lancement ou le bouton de Fichiers
+    const ready = w => { next = w; chk.hidden = false; chk.className = 'btn y cut'; chk.textContent = 'Mettre à jour maintenant'; if (!used) w.postMessage('maj') };
     navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !done) { done = true; location.reload() } });
     navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => {
       if (r.waiting && had) ready(r.waiting);
