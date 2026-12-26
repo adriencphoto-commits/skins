@@ -47,6 +47,17 @@
     navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !done) { done = true; location.reload() } });
     navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => {
       if (r.waiting && had) ready(r.waiting);
+      const chk = $('vchk');
+      chk.hidden = false;
+      chk.onclick = async () => {
+        chk.textContent = 'Recherche…';
+        try {
+          await r.update();
+          chk.textContent = r.installing || r.waiting ? 'Nouvelle version trouvée' : 'Tu as la dernière version';
+          if (r.waiting) ready(r.waiting);
+        } catch (e) { chk.textContent = 'Pas de connexion, réessaie plus tard' }
+        setTimeout(() => { chk.textContent = 'Chercher une mise à jour' }, 4000);
+      };
       r.addEventListener('updatefound', () => { const w = r.installing; w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) ready(w) }) });
       document.addEventListener('visibilitychange', () => { if (!document.hidden) r.update().catch(() => {}) });
     }).catch(() => {});
