@@ -1,0 +1,86 @@
+{
+  "name": "Atelier de skins",
+  "short_name": "Skins",
+  "description": "Crée des skins et dessine des cartes pour Minecraft, même sans connexion.",
+  "lang": "fr",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#4fb9ee",
+  "theme_color": "#ffd12e",
+  "categories": [
+    "graphics",
+    "games",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Créer un skin",
+      "short_name": "Skin",
+      "url": "./?atelier=skin",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Dessiner une carte",
+      "short_name": "Carte",
+      "url": "./?atelier=carte",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "icons/ecran-skin.png",
+      "sizes": "800x1600",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Créer un skin"
+    },
+    {
+      "src": "icons/ecran-carte.png",
+      "sizes": "800x1600",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Dessiner une carte"
+    },
+    {
+      "src": "icons/ecran-large.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Sur ordinateur"
+    }
+  ]
+}
